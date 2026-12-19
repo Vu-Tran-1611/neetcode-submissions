@@ -1,0 +1,12 @@
+class Solution:
+    def coinChange(self, coins: List[int], amount: int) -> int:
+        # dp[i] = min number of coins used to make up amount i  
+        dp = [float("inf")] * (amount+1)
+        dp[0] = 0  
+
+        for a in range(amount+1): 
+            for c in coins: 
+                if a-c >= 0: 
+                    dp[a] = min(dp[a],dp[a-c]+1) 
+        
+        return dp[amount] if dp[amount] != float('inf') else -1 

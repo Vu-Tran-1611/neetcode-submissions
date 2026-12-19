@@ -1,0 +1,28 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+
+class Solution:
+    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
+        h1 = l1 
+        h2 = l2 
+        pre = None 
+        remainder = 0 
+        while h1 or remainder: 
+            if not h1: h1 = ListNode()
+
+            h2.val = h2.val + h1.val + remainder
+            remainder = int(h2.val>9)
+            h2.val = h2.val % 10  
+
+            if not h2.next: 
+                h2.next = ListNode() 
+                
+            pre = h2 
+            h2 = h2.next 
+            h1 = h1.next 
+        
+        if pre.next.val == 0:  pre.next = None 
+        return l2

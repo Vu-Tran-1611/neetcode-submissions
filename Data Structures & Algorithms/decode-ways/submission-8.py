@@ -1,0 +1,21 @@
+class Solution:
+    def numDecodings(self, s: str) -> int:
+        # dp[i] = number of ways to decode s[:i+1] or s with length i 
+
+        dp = [0] * (len(s)+1) 
+        dp[0] = 1
+        if s[0] != '0': 
+            dp[1] = 1 
+        
+        for i in range(2,len(s)+1): 
+            oneDigit = s[i-1] 
+            twoDigits = s[i-2:i] 
+
+            if oneDigit != '0': 
+                dp[i] += dp[i-1] 
+            
+            if 10 <= int(twoDigits) <= 26: 
+                dp[i] += dp[i-2] 
+        
+        return dp[len(s)] 
+        
