@@ -1,0 +1,12 @@
+class Solution:
+    def maxProduct(self, nums: List[int]) -> int:
+        currMax = currMin = 1 
+        res = 0 
+
+        for n in nums:
+            temp = currMax * n  
+            currMax = max(temp,currMin * n,n) 
+            currMin = min(temp,currMin * n,n) 
+            res = max(res,currMax) 
+        
+        return res 
